@@ -116,7 +116,11 @@ export function LinksBoard({ links }) {
         {/* Brand Header */}
         <header className="if-lp__header">
           <Link href="/" className="if-lp__avatar" aria-label="Back to Iconic Faculty Home" title="Go to Iconic Faculty Home">
-            <span>IF</span>
+            <img
+              src="/iconicfaculty.ico"
+              alt="Iconic Faculty"
+              style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "50%" }}
+            />
           </Link>
           <span className="if-lp__eyebrow">Official Links</span>
           <h1 className="if-lp__title">
@@ -270,16 +274,16 @@ export function LinksBoard({ links }) {
           display: flex;
           align-items: center;
           gap: 10px;
-          background: rgba(20, 0, 0, 0.65);
-          border: 1px solid var(--glass-border);
+          background: var(--bg-surface);
+          border: 1px solid var(--border-strong);
           border-radius: 14px;
           padding: 11px 14px;
           color: var(--text-muted);
-          backdrop-filter: blur(12px);
+          box-shadow: var(--shadow-sm);
         }
         .if-lp__search:focus-within {
-          border-color: var(--accent);
-          box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.16);
+          border-color: var(--primary);
+          box-shadow: 0 0 0 3px var(--accent-soft);
         }
         .if-lp__search input {
           flex: 1;
@@ -287,7 +291,7 @@ export function LinksBoard({ links }) {
           border: 0;
           outline: none;
           color: var(--text-main);
-          font-family: 'Outfit', sans-serif;
+          font-family: inherit;
           font-size: 14.5px;
         }
         .if-lp__search button {
@@ -305,26 +309,26 @@ export function LinksBoard({ links }) {
           gap: 8px;
         }
         .if-lp__chip {
-          background: rgba(255, 255, 255, 0.05);
-          border: 1px solid var(--glass-border);
+          background: var(--bg-surface);
+          border: 1px solid var(--border-strong);
           color: var(--text-muted);
           border-radius: 999px;
           padding: 6px 14px;
-          font-family: 'Outfit', sans-serif;
+          font-family: inherit;
           font-size: 13px;
           font-weight: 600;
           cursor: pointer;
           transition: all 0.2s ease;
         }
         .if-lp__chip:hover {
-          color: #fff;
-          border-color: rgba(230, 57, 70, 0.45);
+          color: var(--primary);
+          border-color: var(--primary);
         }
         .if-lp__chip.is-on {
-          background: var(--accent);
-          border-color: var(--accent);
+          background: var(--primary);
+          border-color: var(--primary);
           color: #fff;
-          box-shadow: 0 4px 16px rgba(230, 57, 70, 0.35);
+          box-shadow: 0 4px 14px rgba(122, 12, 24, 0.25);
         }
         .if-lp__sections {
           display: flex;
@@ -332,8 +336,8 @@ export function LinksBoard({ links }) {
           gap: 22px;
         }
         .if-lp__box {
-          background: rgba(255, 255, 255, 0.025);
-          border: 1px solid var(--glass-border);
+          background: var(--bg-muted);
+          border: 1px solid var(--border);
           border-radius: 20px;
           padding: 16px;
         }
@@ -342,7 +346,7 @@ export function LinksBoard({ links }) {
           font-weight: 800;
           letter-spacing: 1.8px;
           text-transform: uppercase;
-          color: var(--accent);
+          color: var(--primary);
           margin-bottom: 12px;
           padding-left: 4px;
         }
@@ -356,18 +360,18 @@ export function LinksBoard({ links }) {
           align-items: center;
           gap: 14px;
           padding: 15px 18px;
-          background: rgba(24, 4, 4, 0.72);
-          border: 1px solid var(--glass-border);
+          background: var(--bg-surface);
+          border: 1px solid var(--border);
           border-radius: 16px;
           text-decoration: none;
           color: var(--text-main);
-          backdrop-filter: blur(12px);
+          box-shadow: var(--shadow-sm);
           transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
         }
         .if-lp__card:hover {
           transform: translateY(-2px);
-          border-color: rgba(230, 57, 70, 0.55);
-          box-shadow: 0 10px 28px rgba(230, 57, 70, 0.18);
+          border-color: var(--primary);
+          box-shadow: var(--shadow-md);
         }
         .if-lp__icon {
           width: 44px;
@@ -377,7 +381,7 @@ export function LinksBoard({ links }) {
           align-items: center;
           justify-content: center;
           flex-shrink: 0;
-          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+          box-shadow: 0 4px 12px rgba(20, 17, 17, 0.14);
         }
         .if-lp__meta {
           flex: 1;
@@ -387,9 +391,9 @@ export function LinksBoard({ links }) {
           gap: 2px;
         }
         .if-lp__card-title {
-          font-weight: 600;
+          font-weight: 700;
           font-size: 15.5px;
-          color: #fff;
+          color: var(--text-main);
           display: inline-flex;
           align-items: center;
           gap: 8px;
@@ -401,9 +405,9 @@ export function LinksBoard({ links }) {
           letter-spacing: 0.8px;
           padding: 2px 7px;
           border-radius: 6px;
-          background: rgba(220, 38, 38, 0.25);
-          border: 1px solid rgba(220, 38, 38, 0.55);
-          color: #fca5a5;
+          background: var(--bg-tint);
+          border: 1px solid rgba(122, 12, 24, 0.25);
+          color: var(--primary);
         }
         .if-lp__card-desc {
           font-size: 13px;
@@ -418,14 +422,14 @@ export function LinksBoard({ links }) {
           transition: transform 0.2s ease, color 0.2s ease;
         }
         .if-lp__card:hover .if-lp__arrow {
-          color: var(--accent);
+          color: var(--primary);
           transform: translate(2px, -2px);
         }
         .if-lp__empty {
           text-align: center;
           padding: 40px 16px;
           color: var(--text-muted);
-          border: 1px dashed var(--glass-border);
+          border: 1px dashed var(--border-strong);
           border-radius: 16px;
         }
         .if-lp__footer {
