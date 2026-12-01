@@ -116,8 +116,8 @@ export default function ParticleText({ text }) {
         else p.y = p.baseY;
       }
 
-      // Batch draw white particles in one path
-      ctx.fillStyle = "rgba(255, 255, 255, 0.72)";
+      // Batch draw ink particles in one path
+      ctx.fillStyle = "rgba(20, 17, 17, 0.85)";
       ctx.beginPath();
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
@@ -127,8 +127,8 @@ export default function ParticleText({ text }) {
       }
       ctx.fill();
 
-      // Batch draw red accent particles in one path
-      ctx.fillStyle = "#E63946";
+      // Batch draw maroon accent particles in one path
+      ctx.fillStyle = "#7A0C18";
       ctx.beginPath();
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];

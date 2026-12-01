@@ -1,0 +1,46 @@
+{
+  "blogs": [
+    {
+      "id": "if-blog-1",
+      "title": "TS & AP EAMCET 2026: 40-60-60 Exam Hall Time Strategy",
+      "slug": "ts-ap-eamcet-40-60-60-exam-hall-strategy",
+      "summary": "How to split 180 minutes across Chemistry, Physics, and Maths to maximize marks with zero negative marking.",
+      "content": "## Why Time Order Matters in EAMCET\nBecause TS EAMCET and AP EAPCET carry zero negative marking across all 160 questions, your score depends heavily on attempting easy and moderate questions before getting stuck in lengthy calculations.\n\n## The 40-60-60 Minute Split\n- First 35–40 minutes: Chemistry (40 questions) — lock fast theory and direct formula marks early to build confidence.\n- Next 55–60 minutes: Physics (40 questions) — solve direct-formula and 1st-year high-weightage problems first.\n- Final 80–85 minutes: Mathematics (80 questions) — prioritize Matrices, Vectors, 3D, Calculus, and Coordinate Geometry before heavy algebra.\n\n## Final 10 Minutes Rule\n- Never leave any bubble/option unanswered because there is zero negative marking.\n- Eliminate 2 impossible options using units, dimensions, or boundary-value substitution before marking.",
+      "category": "EAMCET Prep",
+      "tags": [
+        "TS EAMCET",
+        "AP EAPCET",
+        "Time Management"
+      ],
+      "cover_image": "/images/exam-toolkit.jpg",
+      "source_url": "https://www.youtube.com/watch?v=1p1xUWuVijU",
+      "author": "Iconic Faculty",
+      "is_published": true,
+      "deleted_at": null,
+      "published_at": "2026-05-01T09:00:00.000Z",
+      "created_at": "2026-05-01T09:00:00.000Z",
+      "updated_at": "2026-05-01T09:00:00.000Z"
+    },
+    {
+      "id": "if-blog-2",
+      "title": "TG & AP EAPCET Counselling: Essential Documents & 3-Layer Web Options",
+      "slug": "tg-ap-eapcet-counselling-documents-web-options",
+      "summary": "Complete checklist of HLC verification certificates and how to arrange Dream, Target, and Safe colleges during web options.",
+      "content": "## Documents Required for HLC Verification\nCarry original certificates along with 2 sets of Xerox copies to your Help Line Center:\n- EAMCET Rank Card, Hall Ticket, and Aadhaar Card\n- SSC Marks Memo and Intermediate Full Memo (1st + 2nd Year combined)\n- Study / Bonafide Certificates from Class 6 to Intermediate + Original TC\n- Latest 2026 Income, Caste, or EWS Certificate (wherever applicable)\n\n## Arranging 3-Layer Web Options\n- Layer 1 (Dream): Top 5–8 choices slightly above your expected cutoff.\n- Layer 2 (Target): Realistic colleges matching your normalized rank band.\n- Layer 3 (Safe): 5–10 guaranteed backup branches so you never lose a seat in Phase 1.",
+      "category": "Counselling & Cutoffs",
+      "tags": [
+        "Counselling",
+        "Web Options",
+        "Documents"
+      ],
+      "cover_image": "/images/about-mentorship.jpg",
+      "source_url": "https://www.youtube.com/watch?v=3lvKc1FbJMg",
+      "author": "Iconic Faculty",
+      "is_published": true,
+      "deleted_at": null,
+      "published_at": "2026-05-05T09:00:00.000Z",
+      "created_at": "2026-05-05T09:00:00.000Z",
+      "updated_at": "2026-05-05T09:00:00.000Z"
+    }
+  ]
+}

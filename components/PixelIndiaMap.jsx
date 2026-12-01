@@ -78,7 +78,7 @@ export default function PixelIndiaMap() {
         viewBox="0 0 400 370"
         role="img"
         aria-label="Pixelated map of Telangana highlighting Hyderabad"
-        style={{ width: "100%", maxWidth: "430px", height: "auto", maxHeight: "300px", overflow: "visible" }}
+        style={{ width: "100%", maxWidth: "360px", height: "auto", maxHeight: "220px", overflow: "visible" }}
       >
         <defs>
           <filter id="red-glow" x="-50%" y="-50%" width="200%" height="200%">
@@ -95,22 +95,22 @@ export default function PixelIndiaMap() {
             key={idx}
             cx={d.x}
             cy={d.y}
-            r={d.isHyd ? dotRadius + 0.3 : dotRadius}
-            fill={d.isHyd ? "#ff3838" : "#6e5c5c"}
-            opacity={d.isHyd ? 0.95 : 0.6}
+            r={d.isHyd ? dotRadius + 0.35 : dotRadius}
+            fill={d.isHyd ? "#7A0C18" : "#CFC6BC"}
+            opacity={d.isHyd ? 1 : 0.78}
             filter={d.isHyd ? "url(#red-glow)" : undefined}
           />
         ))}
 
         <g transform={`translate(${43 * scale}, ${56.7 * scale})`}>
-          <circle cx="0" cy="0" r="8" fill="#ff3838" opacity="0.22" className="tg-ping" />
-          <circle cx="0" cy="0" r="3.4" fill="#ff3838" filter="url(#red-glow)" />
+          <circle cx="0" cy="0" r="8" fill="#7A0C18" opacity="0.22" className="tg-ping" />
+          <circle cx="0" cy="0" r="3.4" fill="#7A0C18" filter="url(#red-glow)" />
           <text
             x="12"
             y="3.5"
-            fill="rgba(255, 255, 255, 0.72)"
+            fill="#141111"
             fontSize="9.5"
-            fontWeight="700"
+            fontWeight="800"
             letterSpacing="0.09em"
             fontFamily="system-ui, -apple-system, sans-serif"
             style={{ userSelect: "none", pointerEvents: "none" }}

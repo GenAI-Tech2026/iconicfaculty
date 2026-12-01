@@ -12,6 +12,14 @@ import {
   permanentDeleteLinkById,
   moveLinkById,
 } from "../../lib/links-store";
+import {
+  addBlog,
+  updateBlogById,
+  toggleBlogById,
+  deleteBlogById,
+  restoreBlogById,
+  permanentDeleteBlogById,
+} from "../../lib/blogs-store";
 
 async function assertLinkManager() {
   const profile = await getProfile();
@@ -138,4 +146,103 @@ export async function moveLink(formData) {
   await moveLinkById(id, direction === "down" ? "down" : "up");
   revalidatePath("/admin");
   revalidatePath("/links");
+}
+
+function revalidateBlogRoutes(slug) {
+  revalidatePath("/admin");
+  revalidatePath("/blogs");
+  if (slug) revalidatePath(`/blogs/${slug}`);
+  revalidatePath("/sitemap.xml");
+}
+
+export async function createBlog(formData) {
+  await assertLinkManager();
+  const title = String(formData.get("title") ?? "").trim();
+  const slug = String(formData.get("slug") ?? "").trim();
+  const summary = String(formData.get("summary") ?? "").trim();
+  const content = String(formData.get("content") ?? "").trim();
+  const category = String(formData.get("category") ?? "").trim();
+  const tags = String(formData.get("tags") ?? "").trim();
+  const cover_image = String(formData.get("cover_image") ?? "").trim();
+  const source_url = String(formData.get("source_url") ?? "").trim();
+  const is_published = formData.get("is_published") !== "off";
+
+  if (!title || !content) {
+    throw new Error("Blog title and content are required.");
+  }
+  if (source_url) assertSafeUrl(source_url);
+
+  const blog = await addBlog({
+    title,
+    slug,
+    summary,
+    content,
+    category,
+    tags,
+    cover_image,
+    source_url,
+    is_published,
+  });
+  revalidateBlogRoutes(blog.slug);
+}
+
+export async function updateBlog(formData) {
+  await assertLinkManager();
+  const id = String(formData.get("id") ?? "");
+  const title = String(formData.get("title") ?? "").trim();
+  const slug = String(formData.get("slug") ?? "").trim();
+  const summary = String(formData.get("summary") ?? "").trim();
+  const content = String(formData.get("content") ?? "").trim();
+  const category = String(formData.get("category") ?? "").trim();
+  const tags = String(formData.get("tags") ?? "").trim();
+  const cover_image = String(formData.get("cover_image") ?? "").trim();
+  const source_url = String(formData.get("source_url") ?? "").trim();
+  if (!id || !title || !content) {
+    throw new Error("Blog ID, title, and content are required.");
+  }
+  if (source_url) assertSafeUrl(source_url);
+
+  const blog = await updateBlogById(id, {
+    title,
+    slug,
+    summary,
+    content,
+    category,
+    tags,
+    cover_image,
+    source_url,
+  });
+  revalidateBlogRoutes(blog.slug);
+}
+
+export async function toggleBlog(formData) {
+  await assertLinkManager();
+  const id = String(formData.get("id") ?? "");
+  if (!id) return;
+  await toggleBlogById(id);
+  revalidateBlogRoutes();
+}
+
+export async function deleteBlog(formData) {
+  await assertLinkManager();
+  const id = String(formData.get("id") ?? "");
+  if (!id) return;
+  await deleteBlogById(id);
+  revalidateBlogRoutes();
+}
+
+export async function restoreBlog(formData) {
+  await assertLinkManager();
+  const id = String(formData.get("id") ?? "");
+  if (!id) return;
+  await restoreBlogById(id);
+  revalidateBlogRoutes();
+}
+
+export async function permanentDeleteBlog(formData) {
+  await assertLinkManager();
+  const id = String(formData.get("id") ?? "");
+  if (!id) return;
+  await permanentDeleteBlogById(id);
+  revalidateBlogRoutes();
 }

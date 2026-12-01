@@ -10,7 +10,10 @@ import {
   restoreLink,
   permanentDeleteLink,
   moveLink,
+  restoreBlog,
+  permanentDeleteBlog,
 } from "./actions";
+import { BlogManager } from "./BlogManager";
 import { PlatformIcon } from "../../components/PlatformIcon";
 import { detectPlatform, platformLabel, platformColor, categoryForIcon } from "../../lib/platform";
 
@@ -192,7 +195,14 @@ function LinkCard({ link, isFirst, isLast, clickCount }) {
   );
 }
 
-export function AdminStudio({ links, trashedLinks = [], events, adminName }) {
+export function AdminStudio({
+  links,
+  trashedLinks = [],
+  events,
+  blogs = [],
+  trashedBlogs = [],
+  adminName,
+}) {
   const [view, setView] = React.useState("links");
   // Box 1: Normal Link form state
   const [newTitle, setNewTitle] = React.useState("");
@@ -286,6 +296,15 @@ export function AdminStudio({ links, trashedLinks = [], events, adminName }) {
         <button
           type="button"
           role="tab"
+          aria-selected={view === "blogs"}
+          className={`if-adm__tab ${view === "blogs" ? "is-on" : ""}`}
+          onClick={() => setView("blogs")}
+        >
+          Blogs ({blogs.length})
+        </button>
+        <button
+          type="button"
+          role="tab"
           aria-selected={view === "analytics"}
           className={`if-adm__tab ${view === "analytics" ? "is-on" : ""}`}
           onClick={() => setView("analytics")}
@@ -299,7 +318,7 @@ export function AdminStudio({ links, trashedLinks = [], events, adminName }) {
           className={`if-adm__tab ${view === "trash" ? "is-on" : ""}`}
           onClick={() => setView("trash")}
         >
-          Recycle Bin ({trashedLinks.length})
+          Recycle Bin ({trashedLinks.length + trashedBlogs.length})
         </button>
       </div>
 
@@ -568,7 +587,13 @@ export function AdminStudio({ links, trashedLinks = [], events, adminName }) {
             <div className="if-phone">
               <div className="if-phone__notch" />
               <div className="if-phone__screen">
-                <div className="if-phone__avatar">IF</div>
+                <div className="if-phone__avatar">
+                  <img
+                    src="/iconicfaculty.ico"
+                    alt="Iconic Faculty"
+                    style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "50%" }}
+                  />
+                </div>
                 <div className="if-phone__name">Iconic Faculty</div>
                 <div className="if-phone__bio">Free Education for Intermediate Students</div>
 
@@ -646,6 +671,8 @@ export function AdminStudio({ links, trashedLinks = [], events, adminName }) {
             <p className="if-adm__preview-hint">Live Linktree Preview</p>
           </aside>
         </div>
+      ) : view === "blogs" ? (
+        <BlogManager blogs={blogs} />
       ) : view === "analytics" ? (
         <div className="if-an">
           <div className="if-an__kpis">
@@ -727,7 +754,7 @@ export function AdminStudio({ links, trashedLinks = [], events, adminName }) {
               Items are permanently deleted after 30 days.
             </span>
           </div>
-          {trashedLinks.length === 0 ? (
+          {trashedLinks.length === 0 && trashedBlogs.length === 0 ? (
             <p className="if-an__empty">Recycle Bin is empty.</p>
           ) : (
             <div className="if-st-list">
@@ -762,6 +789,44 @@ export function AdminStudio({ links, trashedLinks = [], events, adminName }) {
                           action={permanentDeleteLink}
                           onSubmit={(e) => {
                             if (!confirm(`Permanently delete "${item.title}"? This cannot be undone.`)) {
+                              e.preventDefault();
+                            }
+                          }}
+                        >
+                          <input type="hidden" name="id" value={item.id} />
+                          <button type="submit" className="if-st-btn is-danger">Delete Forever</button>
+                        </form>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+              {trashedBlogs.map((item) => {
+                const deletedMs = item.deleted_at ? new Date(item.deleted_at).getTime() : Date.now();
+                const daysLeft = Math.max(
+                  0,
+                  Math.ceil((deletedMs + 30 * 24 * 60 * 60 * 1000 - Date.now()) / (24 * 60 * 60 * 1000)),
+                );
+                return (
+                  <div key={item.id} className="if-st-card is-off">
+                    <div className="if-st-card__row">
+                      <div className="if-st-card__info">
+                        <div className="if-st-card__top">
+                          <span className="if-st-card__title">{item.title}</span>
+                          <span className="if-st-pill">Blog · {item.category}</span>
+                          <span className="if-st-status is-hidden">Deletes in {daysLeft}d</span>
+                        </div>
+                        <div className="if-st-card__url">/blogs/{item.slug}</div>
+                      </div>
+                      <div className="if-st-actions">
+                        <form action={restoreBlog}>
+                          <input type="hidden" name="id" value={item.id} />
+                          <button type="submit" className="if-st-btn">Restore</button>
+                        </form>
+                        <form
+                          action={permanentDeleteBlog}
+                          onSubmit={(e) => {
+                            if (!confirm(`Permanently delete blog "${item.title}"? This cannot be undone.`)) {
                               e.preventDefault();
                             }
                           }}
@@ -821,22 +886,26 @@ export function AdminStudio({ links, trashedLinks = [], events, adminName }) {
         .if-adm__tabs {
           display: flex;
           gap: 8px;
-          border-bottom: 1px solid var(--glass-border);
+          border-bottom: 1px solid var(--line);
           margin-bottom: 24px;
+          flex-wrap: wrap;
         }
         .if-adm__tab {
           background: none;
           border: 0;
-          color: var(--text-muted);
-          font-family: 'Outfit', sans-serif;
+          color: var(--ink-muted);
+          font-family: inherit;
           font-size: 14.5px;
           font-weight: 600;
           padding: 10px 16px;
           cursor: pointer;
           position: relative;
         }
+        .if-adm__tab:hover {
+          color: var(--ink);
+        }
         .if-adm__tab.is-on {
-          color: #fff;
+          color: var(--ink);
         }
         .if-adm__tab.is-on::after {
           content: "";
@@ -859,10 +928,9 @@ export function AdminStudio({ links, trashedLinks = [], events, adminName }) {
           }
         }
         .if-st-add, .if-st-card, .if-an__kpi, .if-an__panel {
-          background: rgba(24, 4, 4, 0.72);
-          border: 1px solid var(--glass-border);
-          border-radius: 16px;
-          backdrop-filter: blur(12px);
+          background: var(--bg-gray);
+          border: 1px solid var(--line);
+          border-radius: 18px;
         }
         .if-st-add {
           padding: 20px;
@@ -880,6 +948,7 @@ export function AdminStudio({ links, trashedLinks = [], events, adminName }) {
         }
         .if-st-add__head h2 {
           font-size: 20px;
+          color: var(--ink);
         }
         .if-st-grid2 {
           display: grid;
@@ -894,32 +963,36 @@ export function AdminStudio({ links, trashedLinks = [], events, adminName }) {
           flex-direction: column;
           gap: 6px;
           font-size: 12.5px;
-          color: var(--text-muted);
+          font-weight: 500;
+          color: var(--ink-muted);
         }
-        .if-st-add input, .if-st-add select, .if-st-edit input, .if-st-edit select {
-          background: rgba(10, 0, 0, 0.7);
-          border: 1px solid var(--glass-border);
+        .if-st-add input, .if-st-add select, .if-st-add textarea,
+        .if-st-edit input, .if-st-edit select, .if-st-edit textarea {
+          background: #fff;
+          border: 1px solid var(--line-solid);
           border-radius: 10px;
           padding: 10px 12px;
-          color: #fff;
-          font-family: 'Outfit', sans-serif;
+          color: var(--ink);
+          font-family: inherit;
           font-size: 14px;
           outline: none;
         }
-        .if-st-add input:focus, .if-st-edit input:focus {
+        .if-st-add input:focus, .if-st-add select:focus, .if-st-add textarea:focus,
+        .if-st-edit input:focus, .if-st-edit select:focus, .if-st-edit textarea:focus {
           border-color: var(--accent);
         }
         .if-st-add__foot {
           display: flex;
           justify-content: flex-end;
+          gap: 10px;
         }
         .if-st-primary {
           background: var(--accent);
           color: #fff;
           border: 0;
-          border-radius: 10px;
-          padding: 10px 16px;
-          font-family: 'Outfit', sans-serif;
+          border-radius: 999px;
+          padding: 10px 18px;
+          font-family: inherit;
           font-size: 13.5px;
           font-weight: 600;
           cursor: pointer;
@@ -929,46 +1002,51 @@ export function AdminStudio({ links, trashedLinks = [], events, adminName }) {
           gap: 6px;
         }
         .if-st-primary:hover {
-          background: #d32f3c;
+          background: var(--accent-hover);
         }
         .if-st-btn {
-          background: rgba(255, 255, 255, 0.06);
-          color: var(--text-main);
-          border: 1px solid var(--glass-border);
+          background: #fff;
+          color: var(--ink);
+          border: 1px solid var(--line-solid);
           border-radius: 8px;
-          padding: 6px 10px;
-          font-family: 'Outfit', sans-serif;
+          padding: 6px 11px;
+          font-family: inherit;
           font-size: 12.5px;
           font-weight: 600;
           cursor: pointer;
           text-decoration: none;
+          display: inline-flex;
+          align-items: center;
         }
         .if-st-btn:hover {
-          border-color: rgba(255, 255, 255, 0.25);
+          border-color: var(--ink-muted);
         }
         .if-st-btn.is-active {
           border-color: var(--accent);
           color: var(--accent);
         }
+        .if-st-btn.is-danger {
+          color: #b91c1c;
+        }
         .if-st-btn.is-danger:hover {
-          background: rgba(230, 57, 70, 0.2);
-          border-color: var(--accent);
+          background: #fef2f2;
+          border-color: #ef4444;
         }
         .if-st-group {
           margin-top: 22px;
         }
         .if-st-group__head {
           font-size: 12px;
-          font-weight: 800;
-          letter-spacing: 1.4px;
+          font-weight: 700;
+          letter-spacing: 1.2px;
           text-transform: uppercase;
           color: var(--accent);
           margin-bottom: 10px;
         }
         .if-phone__sec {
           font-size: 10px;
-          font-weight: 800;
-          letter-spacing: 1.2px;
+          font-weight: 700;
+          letter-spacing: 1.1px;
           text-transform: uppercase;
           color: var(--accent);
           margin-top: 8px;
@@ -978,11 +1056,18 @@ export function AdminStudio({ links, trashedLinks = [], events, adminName }) {
           flex-direction: column;
           gap: 12px;
         }
+        .if-st-list__head {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 12px;
+          flex-wrap: wrap;
+        }
         .if-st-card {
           padding: 16px;
         }
         .if-st-card.is-off {
-          opacity: 0.6;
+          opacity: 0.65;
         }
         .if-st-card__row {
           display: flex;
@@ -1012,32 +1097,34 @@ export function AdminStudio({ links, trashedLinks = [], events, adminName }) {
         .if-st-card__title {
           font-weight: 600;
           font-size: 15px;
-          color: #fff;
+          color: var(--ink);
         }
         .if-st-pill {
           font-size: 11px;
-          padding: 2px 8px;
+          font-weight: 600;
+          padding: 3px 9px;
           border-radius: 999px;
-          background: rgba(255, 255, 255, 0.08);
-          color: var(--text-muted);
+          background: #fff;
+          border: 1px solid var(--line);
+          color: var(--ink-muted);
         }
         .if-st-status {
           font-size: 11px;
           font-weight: 700;
-          padding: 2px 8px;
+          padding: 3px 9px;
           border-radius: 999px;
         }
         .if-st-status.is-live {
-          background: rgba(16, 185, 129, 0.16);
-          color: #34d399;
+          background: #dcfce7;
+          color: #15803d;
         }
         .if-st-status.is-hidden {
-          background: rgba(255, 255, 255, 0.08);
-          color: var(--text-muted);
+          background: #e5e7eb;
+          color: var(--ink-muted);
         }
         .if-st-card__url {
           font-size: 12.5px;
-          color: var(--text-muted);
+          color: var(--ink-muted);
           word-break: break-all;
           margin-top: 2px;
         }
@@ -1045,22 +1132,23 @@ export function AdminStudio({ links, trashedLinks = [], events, adminName }) {
           display: flex;
           align-items: center;
           gap: 8px;
-          margin-top: 4px;
+          margin-top: 6px;
           font-size: 12px;
-          color: var(--text-muted);
+          color: var(--ink-muted);
         }
         .if-st-slug {
-          background: rgba(230, 57, 70, 0.12);
-          border: 1px solid rgba(230, 57, 70, 0.3);
-          color: #ff8a93;
+          background: var(--bg-tint);
+          border: 1px solid rgba(143, 17, 30, 0.25);
+          color: var(--accent);
           border-radius: 6px;
           padding: 2px 7px;
           font-size: 11.5px;
+          font-weight: 500;
           cursor: pointer;
         }
         .if-st-card__desc {
-          font-size: 12.5px;
-          color: var(--text-muted);
+          font-size: 13px;
+          color: var(--ink-muted);
           margin-top: 6px;
         }
         .if-st-actions {
@@ -1072,7 +1160,7 @@ export function AdminStudio({ links, trashedLinks = [], events, adminName }) {
         .if-st-edit {
           margin-top: 14px;
           padding-top: 14px;
-          border-top: 1px solid var(--glass-border);
+          border-top: 1px solid var(--line);
           display: flex;
           flex-direction: column;
           gap: 12px;

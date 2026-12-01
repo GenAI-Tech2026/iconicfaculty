@@ -11,7 +11,7 @@
 ### Logos & Visual Assets
 | Asset | Path / Component | Details & Usage |
 | :--- | :--- | :--- |
-| **Favicon** | `public/iconicfaculty.ico` | Referenced in `app/layout.jsx` (`metadata.icons.icon`). |
+| **Primary Logo** | `public/iconicfaculty.ico` | Used as favicon (`app/layout.jsx`), navbar brand logo (`components/Navbar.jsx`), and clickable `/links` hub avatar (`app/links/LinksBoard.jsx` → `/`). |
 | **Animated Background Texture** | `public/hero_bg.png` | Fixed full-viewport layer (`.animated-bg`, `opacity: 0.3`, `z-index: -3`, `background-size: cover`). |
 | **IF Monogram Badge** | `app/links/LinksBoard.jsx` | Circular `IF` badge on `/links` wrapped in `<Link href="/">` so clicking navigates back to the home page. |
 
@@ -39,49 +39,45 @@ Configured in `app/layout.jsx` via `next/font/google` (`display: "swap"`):
 
 ## 3. Color Palette, Accents & Design Tokens
 
-Defined in `:root` inside `app/globals.css`:
+Defined in `:root` inside `app/globals.css` (**Editorial Light System** — alternating `#FFFFFF` & `#F5F5F7` bands):
 
 | Token | Value | Purpose |
 | :--- | :--- | :--- |
-| `--primary` | `#800000` | Deep maroon brand primary |
-| `--primary-light` | `#A52A2A` | Lighter maroon highlight |
-| `--primary-dark` | `#4A0000` | Deep maroon shadow tone |
-| `--accent` | `#E63946` | Crimson red CTA, active pill, text highlights |
-| `--bg-dark` | `#0A0000` | Root dark background |
-| `--bg-card` | `rgba(20, 0, 0, 0.4)` | Translucent dark crimson card surface |
-| `--text-main` | `#F0E6E6` | Primary warm off-white ink |
-| `--text-muted` | `#B3A3A3` | Muted metadata & secondary text |
-| `--glass-border` | `rgba(255, 255, 255, 0.1)` | Glassmorphic border |
-| `--glass-glow` | `rgba(230, 57, 70, 0.2)` | Crimson glow accent |
+| `--bg-white` | `#FFFFFF` | Primary clean canvas & elevated cards on gray bands |
+| `--bg-gray` | `#F5F5F7` | Secondary surface, alternating bands, bento cards on white |
+| `--bg-tint` | `#FDF2F3` | Soft maroon tint |
+| `--accent` / `--primary` | `#8F111E` | Signature deep maroon primary buttons, active states & scroll progress |
+| `--accent-hover` | `#700B15` | Hover maroon |
+| `--accent-link` | `#9E1422` | Inline chevron links (`›`) |
+| `--ink` / `--text-main` | `#1D1D1F` | Primary ink & first half of split-tone headings |
+| `--ink-muted` / `--text-muted` | `#6E6E73` | Secondary copy & muted half of split-tone headings |
+| `--ink-subtle` | `#86868B` | Tertiary labels & footer metadata |
+| `--line` / `--line-solid` | `rgba(210, 210, 215, 0.72)` / `#D2D2D7` | Hairline dividers & outlined pills |
 
-- **Atmospheric Layers & Chrome**
-  - **Radial Overlay (`.background-overlay`)**: Fixed viewport layer (`z-index: -2`) with two radial gradients (`rgba(128, 0, 0, 0.15)` at `20% 30%`, `rgba(230, 57, 70, 0.1)` at `80% 70%`).
-  - **Floating Pill Navbar (`.pill-navbar`)**: Fixed `top: 2rem`, centered (`left: 50%; transform: translateX(-50%)`), `background: rgba(20, 20, 20, 0.8)`, `backdrop-filter: blur(10px)`, `border-radius: 50px`, `box-shadow: 0 10px 30px rgba(0,0,0,0.5)`. Active link tracks scroll position via `IntersectionObserver` (`#about`, `#featured-videos`, `#resources`) and resets to `home` when `window.scrollY < 260`.
-  - **Responsive Breakpoints (`app/globals.css`)**:
-    - `<= 1200px`: `.dotted-text` scales to `14vw`.
-    - `<= 992px`: `.hero-headline` shrinks to `2rem`; `.about-grid` collapses to `1fr`.
-    - `<= 768px`: `.pill-navbar` switches to `width: 95%`, `max-width: 400px` with horizontal scroll; `.hero-headline` shrinks to `1.5rem`; `.glass-panel` padding drops to `1.5rem`; `.privacy-container` padding drops to `2rem 1.5rem` with `border-radius: 16px` and `2.2rem` title.
-  - **Privacy Policy Page (`app/privacy-policy/page.jsx`)**: `.privacy-container` (`max-width: 900px`, `rgba(18, 12, 12, 0.75)`, `backdrop-filter: blur(16px)`, `border-radius: 24px`), `.privacy-alert-box` (`border-left: 4px solid var(--accent)`), `.privacy-contact-grid` (`repeat(auto-fit, minmax(240px, 1fr))`).
+### Chrome & Signature Patterns
+  - **48px Sticky Frosted Header (`components/Navbar.jsx`)**: `height: 48px`, `rgba(255, 255, 255, 0.82)` + `backdrop-filter: blur(20px) saturate(180%)`, `public/iconicfaculty.ico` logo, compact `12px` links (`Overview`, `Strategy Talks`, `Free PDFs`, `About & FAQ`), `All Links` & `Join WhatsApp` pills, and a `2px` maroon scroll-progress line along the bottom edge.
+  - **Floating WhatsApp Widget (`components/FloatingWhatsApp.jsx`)**: Fixed bottom-right (`#15803d`) quick CTA `"Free Notes on WhatsApp"` linking to `https://wa.me/917780218068`.
+  - **Split-Tone Headlines & Tabular Numbers**: `.ed-h1` (`40px–68px`) and `.ed-h2` (`30px–44px`) pair `#1D1D1F` with `#6E6E73` halves; all scores and ranks use `font-variant-numeric: tabular-nums`.
 
 ---
 
-## 4. Landing Page Sections (`app/page.jsx`)
+## 4. Multi-Page Architecture (`Navbar.jsx`, `Footer.jsx`, `/`, `/about`, `/talks`, `/links`)
 
-1. **Hero (`.hero-new`)**:
-   - Screen-reader `<h1>`: *"Iconic Faculty — Free Education for Intermediate Students"*.
-   - Full-bleed `ParticleText` rendering `"ICONIC\nFACULTY"`.
-   - Subheadline: *"Education is a right, not a business."* + pulsing CTA button `"Join the Revolution"` → YouTube.
-2. **About Section (`#about`)**:
-   - *"The Truth About College Mafias"* — 2-column grid with narrative + glassmorphic stats panel (`.glass-panel`): **`15`** Years of Experience, **`0`** Rupees Cost, **`∞`** Commitment.
-3. **Talks / Featured Videos (`#featured-videos`)**:
-   - Horizontal scrolling `.videos-track` of **11** EAMCET & exam strategy YouTube cards (`HlE4Xq4rw_4`, `IhCK9pAgDns`, `8Kckm53RoAk`, `rL-DxQMjxi8`, `8CTfA0DaQYs`, `QMaKeMfOdFE`, `tTovvCcVLG8`, `8xPZ4F8FLTE`, `JhQY1_2H8_k`, `-BxEi28GXxQ`, `1p1xUWuVijU`) using `maxresdefault.jpg` with `hqdefault.jpg` fallback.
-4. **Resources Section (`#resources`)**:
-   - *"Free Study Resources"* + CTA `"Open Links & Free PDFs →"` linking to `/links`.
-5. **Bento Footer (`.bento-footer`)**:
-   - **Left (`bento-main`)**: Label `TEACHING`, *"Let's make education free."*, `mailto:contact@iconicfaculty.com`.
-   - **Center (`bento-location`)**: Label `CURRENTLY`, *"based out of Hyderabad"*, `<PixelIndiaMap />`.
-   - **Right Stack (`bento-col`)**: `LEARN` card (`Watch on YouTube →`) + `PAGES` card (`Home`, `About`, `Talks`, `Resources & PDFs`, `Privacy Policy`).
-   - **Bottom Bar**: `FIND ME` (`INSTAGRAM / YOUTUBE / WHATSAPP / PRIVACY POLICY`) + `© 2026 ICONIC FACULTY. ALL RIGHTS RESERVED.`
+All public pages are **Server Components** sharing `components/Navbar.jsx`, `components/Footer.jsx` (`#F5F5F7` footer with `PixelIndiaMap`), and `components/FloatingWhatsApp.jsx`.
+
+1. **Home (`/` — `app/page.jsx`)**:
+   - **Band 1 (`#FFFFFF` — `components/HeroInteractive.jsx`)**: Centered editorial hero (`TS & AP · IPE · EAMCET · Counselling · JEE` pill, split-tone H1 *"TS & AP EAMCET. Explained with complete clarity."*, primary maroon pill + inline chevron links, 4-metric strip `15+` / `45+` / `TS & AP` / `₹0`, and embedded `"Get the highlights."` interactive showcase with `EAMCET & Cheat Codes` / `Counselling & Cutoffs` / `IPE & JEE 2027` tabs).
+   - **Band 2 (`#F5F5F7` — `components/RankEstimator.jsx`)**: *"Estimate your rank. Plan your marks."* — TS EAMCET / AP EAPCET toggle + interactive `25–155` marks slider + normalization-aware rank band output (`Under 500` to `20,000+` with `±5` normalization shift readout and Maths/Physics/Chemistry targets).
+   - **Band 3 (`#FFFFFF` — `components/InteractiveTracks.jsx`)**: *"Built for exam day. Not coaching hype."* — Asymmetric `rounded-[28px]` Bento with Subject Shortcuts Switcher (`Physics` / `Maths` / `Chemistry` high-weightage chapters), toggleable `Counselling Docs` & `Exam Hall` interactive checklist (`X/4 Ready`), and Direct WhatsApp Doubt Desk.
+   - **Band 4 (`#F5F5F7` — `components/VideoShowcase.jsx`)**: *"Watch the talks. Master the paper."* — 3-card preview (`layout="grid"`, `limit={3}`) + in-page modal, linking to all 23 curated talks on `/talks`.
+   - **Band 5 (`#FFFFFF` — `components/FaqAccordion.jsx`)**: Centered `max-w-[820px]` hairline FAQ accordion (*"Questions, answered."*, 5 FAQs).
+2. **About & FAQ (`/about` — `app/about/page.jsx`)**:
+   - Page hero (*"The truth about college hype."*), mission narrative, stats (`15+`, `₹0`, `TS & AP`), **Student Voices** (3 testimonial cards), and **FAQ Accordion** (`components/FaqAccordion.jsx` + `FAQPage` JSON-LD).
+3. **Talks & Strategy Library (`/talks` — `app/talks/page.jsx`)**:
+   - Full `VideoShowcase.jsx` (`layout="grid"`) with 5 category filter pills (`All`, `EAMCET Prep`, `Counselling & Cutoffs`, `College Reviews`, `IPE & Boards`, `JEE & B.Tech`), all 23 curated YouTube talks, and an **in-page Video Modal** (`autoplay=1&rel=0`, `Escape` close, `"Open on YouTube →"`).
+
+### SEO & Metadata (`app/layout.jsx`, `app/robots.js`, `app/sitemap.js`)
+- `metadataBase: new URL("https://iconicfaculty.com")`, `canonical` per page, OpenGraph (`en_IN`) & Twitter (`summary_large_image`) tags, `EducationalOrganization` + `WebSite` + `FAQPage` JSON-LD, `robots.txt` (disallows `/admin`, `/signin`, `/api/`), and `sitemap.xml` (`/`, `/about`, `/talks`, `/links`, `/privacy-policy`).
 
 ---
 
